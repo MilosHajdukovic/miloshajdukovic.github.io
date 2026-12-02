@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breaking Down a Feature Ticket into Testable Requirements — Milos Hajdukovic</title>
+  <meta name="description" content="How a vague 'Book Borrowing' ticket gets broken down into concrete, testable questions before any test case gets written." />
+  <meta name="author" content="Milos Hajdukovic" />
+  <meta name="robots" content="noindex" />
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a href="../index.html" class="brand">Milos Hajdukovic</a>
+      <ul class="nav__links">
+        <li><a href="../index.html#writing">How I test</a></li>
+        <li><a href="../index.html#work">Projects</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#about">About</a></li>
+      </ul>
+      <a href="../assets/Milos-Hajdukovic-CV.pdf" class="btn btn--secondary btn--pill" download="Milos_Hajdukovic_QA_Engineer_CV.pdf" target="_blank" rel="noopener">Get CV</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="article">
+      <div class="container">
+        <a class="cs-detail__back" href="../index.html#writing">&larr; Back to writing</a>
+
+        <span class="cs-detail__category">Requirements Analysis</span>
+        <h1 class="cs-detail__title">Breaking Down a Feature Ticket into Testable Requirements</h1>
+
+        <div class="cs-detail__prose">
+          <p>Over the years, I&rsquo;ve tested all kinds of tickets: written by developers, project managers, other testers, and even AI bots. I&rsquo;ve seen detailed tickets and less detailed ones, and on occasion I had to test tickets that had nothing more than a title and a few words. Whenever I sit down to analyze a ticket, I start from the premise that human language and communication are imperfect. So the first thing I do in testing is clear up the vague and ambiguous parts of the text. Here is an example of a ticket and what I would do:</p>
+
+          <figure class="cs-detail__figure">
+            <a href="../assets/case-studies/book-borrowing-ticket.png" target="_blank" rel="noopener noreferrer">
+              <img src="../assets/case-studies/book-borrowing-ticket.png" alt="Book Borrowing ticket description and acceptance criteria" loading="lazy" decoding="async" />
+            </a>
+          </figure>
+          <figure class="cs-detail__figure">
+            <a href="../assets/case-studies/book-borrowing-design.png" target="_blank" rel="noopener noreferrer">
+              <img src="../assets/case-studies/book-borrowing-design.png" alt="Four-step borrowing flow mockup: scan, confirm, blocked by fine, success" loading="lazy" decoding="async" />
+            </a>
+          </figure>
+
+          <ul>
+            <li>Both the description and the acceptance criteria mention that the process &ldquo;needs to be quick&rdquo; and &ldquo;work quickly.&rdquo; I consider this requirement unclear, since speed without measurement is an arbitrary claim. The first question I&rsquo;d raise is whether we even need to measure how fast an order is placed. If the answer is yes, that opens up a whole set of new questions: where we want to measure (E2E at the UI, API response time, or both), whether there&rsquo;s already a baseline or Service Level Agreement (SLA) in place, and whether we plan to measure ad hoc or automate it (the better option here). A system doesn&rsquo;t perform the same with 3 concurrent users as it does with 300, which is why I&rsquo;d consider stress/load testing essential here.</li>
+            <li>&ldquo;Students can&rsquo;t borrow too many books at once; staff can borrow more.&rdquo; The exact number of books is missing, and I&rsquo;d ask for clarification. More important than the number of books is the fact that students are getting a new permission: the ability to borrow books. In my experience, any change to a role&rsquo;s permissions, whether they are narrowed or expanded, can cause problems in different parts of the application. I would examine where and how a permission change affects other areas, especially if students could get access to something they should not.</li>
+            <li>&ldquo;Users with unpaid fines shouldn&rsquo;t be able to borrow new books.&rdquo; Can a librarian still authorize a loan anyway? What if there&rsquo;s a dispute, or a payment is pending? Can a dispute request be raised?</li>
+            <li>&ldquo;Popular titles should have a shorter loan period than normal books.&rdquo; This is a very unclear requirement, since there&rsquo;s no definition of what makes a title &ldquo;popular.&rdquo; Is popularity determined by print run, by the number of loans and reservations, or does a librarian mark a title as popular by hand? And can a title stop being counted as popular &mdash; if so, what happens to a copy that&rsquo;s already on loan when its status changes?</li>
+            <li>&ldquo;The librarian can override the borrowing rules in special cases.&rdquo; How is the authorization carried out? Is a change history stored anywhere, along with details of the person who performed it? Can the librarian override only some of the rules, or all of them? And who is allowed to override in the first place: any librarian, or only a specific role or seniority level?</li>
+            <li>&ldquo;The user gets a confirmation right away after borrowing.&rdquo; &ldquo;Right away&rdquo; is vague here too &mdash; does it mean an instant in-app message, or an email that arrives a moment later? And what counts as the confirmation: a screen, an email, or both? In particular, is there a confirmation email when it&rsquo;s a student doing the borrowing?</li>
+          </ul>
+
+          <p>Design clarification</p>
+
+          <p>There are also ambiguities in the design that I&rsquo;d want to clarify and confirm don&rsquo;t conflict with or contradict the requirements:</p>
+
+          <ul>
+            <li>The design shows the option to scan a barcode or enter it manually. What does a student do if a book has no barcode?</li>
+            <li>What should a student see when they try to scan a book that isn&rsquo;t available for borrowing (reference books, rare or restricted titles)?</li>
+            <li>What does the screen look like when a student gets a rejection message?</li>
+            <li>The screenshot shows that a student can pay a fine for books, but this isn&rsquo;t mentioned anywhere in the requirements. Is such a feature planned?</li>
+          </ul>
+
+          <p>Technical and process-related open questions:</p>
+
+          <ul>
+            <li>There&rsquo;s a &ldquo;Borrow another&rdquo; button, but nowhere is it clear where the student logs out after finishing, or what prevents misuse in that case.</li>
+            <li>The librarian can override, but it&rsquo;s unclear whether the student&rsquo;s in-progress loan has to be canceled and started over, or whether it can be saved as a draft for the librarian to edit.</li>
+            <li>What happens if an error occurs while sending the POST request for the loan? Do we allow a retry?</li>
+          </ul>
+
+          <p>These, of course, aren&rsquo;t all the questions I&rsquo;d ask as a tester, just a rough sketch of how I approach the requirements I&rsquo;m handed in a ticket. What needs even closer attention, and what&rsquo;s already clear enough, would depend on the answers. That judgment is part of the job: deciding which question blocks testing and has to be resolved first, and which one can wait. Not every question carries the same weight.</p>
+
+          <p>Tickets like this don&rsquo;t reflect best practice, mainly because it should be split into several smaller ones rather than packing an entire feature into a single one. I chose exactly this kind of ticket as my example because testers run into them so often in everyday work. A tester&rsquo;s own initiative is what makes every requirement clear and properly tested.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner mono">
+      <p>&copy; 2026 Milos Hajdukovic</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checklist-Based Testing: How I Use It in Practice — Milos Hajdukovic</title>
+  <meta name="description" content="Checklist-Based Testing: How I Use It in Practice — a QA case study by Milos Hajdukovic." />
+  <meta name="author" content="Milos Hajdukovic" />
+  <meta name="robots" content="noindex" />
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a href="../index.html" class="brand">Milos Hajdukovic</a>
+      <ul class="nav__links">
+        <li><a href="../index.html#writing">How I test</a></li>
+        <li><a href="../index.html#work">Projects</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#about">About</a></li>
+      </ul>
+      <a href="../assets/Milos-Hajdukovic-CV.pdf" class="btn btn--secondary btn--pill" download="Milos_Hajdukovic_QA_Engineer_CV.pdf" target="_blank" rel="noopener">Get CV</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="article">
+      <div class="container">
+        <a class="cs-detail__back" href="../index.html#writing">&larr; Back to writing</a>
+
+        <span class="cs-detail__category">Exploratory Testing</span>
+        <h1 class="cs-detail__title">Checklist-Based Testing: How I Use It in Practice</h1>
+
+        <div class="cs-detail__prose">
+          <p>One of the techniques I rely on most is checklist-based testing. When I test an application, I think about how many tests I&rsquo;m creating and whether they&rsquo;ll still be useful later. Writing detailed test cases for low-risk areas that are unlikely to reveal anything new is, in my experience, a poor use of limited testing time. For experience-based testing (exploratory, error guessing), or quick checks (smoke, sanity), writing and running full test cases usually costs a lot of time with limited benefits. Instead, I work from a checklist. Because a testing checklist relies on previous experience, it lists only what needs to be done, not how to do it. A checklist may also include expected results as a reminder. Here is an example of a smoke test checklist:</p>
+
+          <figure class="cs-detail__figure">
+            <a href="../assets/case-studies/smoke-test-checklist.png" target="_blank" rel="noopener noreferrer">
+              <img src="../assets/case-studies/smoke-test-checklist.png" alt="Smoke Test Checklist: log in, log out, security, main navigation, CRUD (user), reports, downloads, payments" loading="lazy" decoding="async" />
+            </a>
+          </figure>
+
+          <p>This smoke test checklist is enough to cover the basics: logging in and out, UI stability, CRUD operations, downloads, and integration with external services. It also meets the usual expectation that a smoke test should take no more than about 5&ndash;15 minutes.</p>
+
+          <p>Unlike a smoke test, which I run after each new build or deployment and which should cover the most important functionality in the application, I run a sanity test after a hotfix or a minor change that doesn&rsquo;t affect the whole application. In that case, I focus on the functionality that was changed. I make sure to cover positive scenarios (the happy path), negative scenarios (the unhappy path), and closely related areas, to make sure the change hasn&rsquo;t broken anything around it.</p>
+
+          <p>Another situation where a testing checklist can be useful is exploratory regression testing. Ideally, a full regression run means executing all existing tests, but on real projects that isn&rsquo;t always possible: there may be too many tests and too few testers, or a business decision to release on a fixed date regardless of the risks. In those circumstances, full regression testing is sometimes replaced with exploratory regression testing, where experience and intuition help you check everything that is most important, critical, or potentially risky. In such cases, I prefer to have a list of scenarios to go through, so I can be sure I haven&rsquo;t missed anything.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner mono">
+      <p>&copy; 2026 Milos Hajdukovic</p>
+    </div>
+  </footer>
+</body>
+</html>
